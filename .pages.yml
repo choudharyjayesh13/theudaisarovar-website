@@ -716,3 +716,4 @@ content:
               - { name: included_in, label: "Free in these packages (type the package names exactly)", type: string, list: true }
               - { name: group_min, label: "Group price from how many guests (optional)", type: number }
               - { name: group_price, label: "Group price in ₹ (optional)", type: number }
+              - { name: single_price, label: "Price for 1 guest (optional, e.g. camping)", type: number }

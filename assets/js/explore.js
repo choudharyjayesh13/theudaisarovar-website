@@ -130,6 +130,7 @@
       var tag = incl(x) || x.unit === 'included' ? ' · included in your package'
         : /^free/.test(x.unit || '') ? ' · free'
         : x.group_min && S.adults + S.kids >= x.group_min ? ' · ' + inr(x.group_price) + ' for your group'
+        : x.single_price ? ' · ' + inr(x.single_price) + ' for 1 · ' + inr(x.price) + ' for 2 (per tent)'
         : (x.price ? ' · ' + inr(x.price) + ' ' + x.unit : ' · on request');
       return '<button class="chip' + (S.exp[i] ? ' on' : '') + '" data-i="' + i + '">' + esc(x.name) + '<span style="color:var(--mute);font-size:.8rem">' + esc(tag) + '</span></button>';
     }).join('');
@@ -170,6 +171,7 @@
       var people = S.adults + S.kids;
       if (x.group_min && people >= x.group_min) { total += x.group_price; return; }
       if (!x.price) { unknown = true; return; }
+      if (/tent/.test(x.unit) && x.single_price) { total += Math.floor(people / 2) * x.price + (people % 2) * x.single_price; return; }   /* camping: per tent of 2, single guest cheaper */
       total += x.unit === 'per person' ? x.price * people : /tent/.test(x.unit) ? x.price * r : x.price;
     });
     return { o: o, n: n, r: r, m: m, total: total, unknown: unknown, exps: lines };

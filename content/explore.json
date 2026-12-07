@@ -288,11 +288,12 @@
         },
         {
           "name": "Lakeside camping",
-          "price": 3000,
-          "unit": "per tent",
+          "price": 7000,
+          "unit": "per tent for 2",
           "included_in": [
             "All-Inclusive Signature Experience"
-          ]
+          ],
+          "single_price": 3000
         },
         {
           "name": "Yoga session with instructor",
